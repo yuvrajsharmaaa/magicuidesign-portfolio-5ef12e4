@@ -39,7 +39,7 @@ export const DATA = {
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
     { href: "/blog", icon: NotebookIcon, label: "Blog" },
-    { href: "https://drive.google.com/file/d/1P-IEY3fIMrT2JqiCAcjrmzXD93-p7Zor/view?usp=sharing", icon: DownloadIcon, label: "Resume" },
+    { href: "https://drive.google.com/file/d/1ka9UjnJEQAeILOHEcaisPnXkgy_uk2aa/view?usp=sharing", icon: DownloadIcon, label: "Resume" },
   ],
   contact: {
     email: "bacardisharmafreelance@gmail.com",
@@ -70,12 +70,6 @@ export const DATA = {
         name: "Youtube",
         url: "https://www.youtube.com/@TheEngineeRooom",
         icon: Icons.youtube,
-        navbar: true,
-      },
-      Instagram: {
-        name: "Instagram",
-        url: "https://www.instagram.com/work4bacardi",
-        icon: Icons.instagram,
         navbar: true,
       },
       email: {
@@ -146,6 +140,93 @@ export const DATA = {
     
   ],
   projects: [
+    {
+      title: "4walls",
+      href: "https://4walls-dusky.vercel.app/",
+      dates: "May 2026 - June 2026",
+      active: true,
+      description:
+        "An AI-first architectural visualization application that enables users to upload 2D floor plans, generate photorealistic 3D interior renders using AI, and securely share or save their projects. Powered by Puter.js SDK for cloud features (authentication, key-value storage, file storage, serverless workers, and AI).",
+      technologies: [
+        "React Router 7",
+        "TypeScript",
+        "Tailwind CSS",
+        "Puter.js SDK",
+        "AI Renders",
+      ],
+      links: [
+        {
+          type: "Website",
+          href: "https://4walls-dusky.vercel.app/",
+          icon: <Icons.globe className="size-3" />,
+        },
+        {
+          type: "GitHub",
+          href: "https://github.com/yuvrajsharmaaa/4walls",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "/4wall.png",
+      video: "",
+    },
+    {
+      title: "Kitchen AI",
+      href: "https://github.com/yuvrajsharmaaa/kitchenai",
+      dates: "Feb 2026 - Apr 2026",
+      active: true,
+      description:
+        "A local-first redesign tool that combines semantic segmentation (SegFormer) with Stable Diffusion inpainting to swap out kitchen surfaces — floors, cabinets, backsplash, countertops — based on a text-driven style. Runs entirely on your own machine.",
+      technologies: [
+        "Python",
+        "FastAPI",
+        "Next.js",
+        "Stable Diffusion",
+        "SegFormer",
+        "PyTorch",
+        "Tailwind CSS",
+        "TypeScript",
+      ],
+      links: [
+        {
+          type: "GitHub",
+          href: "https://github.com/yuvrajsharmaaa/kitchenai",
+          icon: <Icons.github className="size-3" />,
+        },
+        {
+          type: "Demo Video",
+          href: "https://drive.google.com/file/d/1A-Nrth29YXSgPVSNeFM0EsnOMUIb_Ztl/view?usp=sharing",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+      image: "/kitcheAi.png",
+      video: "",
+    },
+    {
+      title: "RL Traffic Management",
+      href: "https://github.com/yuvrajsharmaaa/RLTrafficManagment",
+      dates: "March 2026 - April 2026",
+      active: true,
+      description:
+        "An intelligent traffic signal optimization system that trains a deep reinforcement learning agent (DQN/PPO) to dynamically control traffic lights based on real-time vehicle densities and queue lengths in SUMO simulator, significantly reducing average commuter waiting times.",
+      technologies: [
+        "Python",
+        "PyTorch",
+        "SUMO Simulator",
+        "DQN",
+        "PPO",
+        "Gymnasium",
+        "sumo-rl",
+      ],
+      links: [
+        {
+          type: "GitHub",
+          href: "https://github.com/yuvrajsharmaaa/RLTrafficManagment",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "/Rltraffic.png",
+      video: "",
+    },
     {
       title: "ResuMax",
       href: "https://resu-max-omega.vercel.app/",
