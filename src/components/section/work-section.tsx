@@ -8,29 +8,23 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { DATA } from "@/data/resume";
-import { ArrowUpRight, ChevronDown, ChevronRight, MapPin } from "lucide-react";
+import { ArrowUpRight, ChevronDown, MapPin } from "lucide-react";
 import Link from "next/link";
 import Markdown from "react-markdown";
-import { cn } from "@/lib/utils";
 
 export default function WorkSection() {
   return (
-    <Accordion
-      type="single"
-      collapsible
-      defaultValue={DATA.work[0]?.company}
-      className="w-full grid gap-6"
-    >
+    <Accordion type="single" collapsible className="w-full grid gap-3">
       {DATA.work.map((work) => (
         <AccordionItem
           key={work.company}
           value={work.company}
-          className="w-full border-b-0 grid gap-2"
+          className="w-full border-b-0"
         >
-          <AccordionTrigger className="hover:no-underline p-0 cursor-pointer transition-colors rounded-none group [&>svg]:hidden">
+          <AccordionTrigger className="hover:no-underline p-2.5 -mx-2.5 cursor-pointer rounded-xl hover:bg-muted/50 data-[state=open]:bg-muted/30 transition-colors group [&>svg]:hidden">
             <div className="flex items-center gap-x-3 justify-between w-full text-left">
               <div className="flex items-center gap-x-3 flex-1 min-w-0">
-                <Avatar className="size-8 md:size-10 border">
+                <Avatar className="size-8 md:size-10 border shrink-0">
                   <AvatarImage
                     src={work.logoUrl}
                     alt={work.company}
@@ -51,38 +45,31 @@ export default function WorkSection() {
                           {badge}
                         </Badge>
                       ))}
-                    <span className="relative inline-flex items-center w-3.5 h-3.5">
-                      <ChevronRight
-                        className={cn(
-                          "absolute h-3.5 w-3.5 shrink-0 text-muted-foreground stroke-2 transition-all duration-300 ease-out",
-                          "translate-x-0 opacity-0",
-                          "group-hover:translate-x-1 group-hover:opacity-100",
-                          "group-data-[state=open]:opacity-0 group-data-[state=open]:translate-x-0"
-                        )}
-                      />
-                      <ChevronDown
-                        className={cn(
-                          "absolute h-3.5 w-3.5 shrink-0 text-muted-foreground stroke-2 transition-all duration-200",
-                          "opacity-0 rotate-0",
-                          "group-data-[state=open]:opacity-100 group-data-[state=open]:rotate-180"
-                        )}
-                      />
-                    </span>
                   </div>
                   <div className="font-sans text-sm text-muted-foreground">
                     {work.title}
                   </div>
                 </div>
               </div>
-              <div className="flex items-center gap-1 text-xs tabular-nums text-muted-foreground text-right flex-none">
-                <span>
+              <div className="flex items-center gap-2.5 text-xs tabular-nums text-muted-foreground text-right flex-none">
+                <span className="hidden sm:inline">
                   {work.start} - {work.end ?? "Present"}
+                </span>
+                <span className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground group-hover:text-foreground group-hover:border-foreground/20 transition-colors">
+                  Details
+                  <ChevronDown
+                    className="size-3 shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-180"
+                    aria-hidden
+                  />
                 </span>
               </div>
             </div>
           </AccordionTrigger>
-          <AccordionContent className="p-0 ml-11 md:ml-13 text-xs sm:text-sm text-muted-foreground space-y-2.5 pt-1">
+          <AccordionContent className="p-0 ml-11 md:ml-13 text-xs sm:text-sm text-muted-foreground space-y-2.5 pt-2.5 pb-1">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+              <span className="sm:hidden tabular-nums">
+                {work.start} - {work.end ?? "Present"}
+              </span>
               {work.location && (
                 <span className="inline-flex items-center gap-1">
                   <MapPin className="size-3" aria-hidden />

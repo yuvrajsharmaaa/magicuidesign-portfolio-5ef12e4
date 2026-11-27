@@ -22,9 +22,8 @@ export default function ProjectsSection() {
                 <div className="flex flex-col gap-y-3 items-center justify-center">
                     <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">Check out my latest work</h2>
                     <p className="text-muted-foreground md:text-lg/relaxed lg:text-base/relaxed xl:text-lg/relaxed text-balance text-center">
-                        From multilingual document intelligence pipelines and reinforcement
-                        learning agents to interactive 3D visualization platforms — here are
-                        some of my favorite builds.
+                        Selected builds spanning Computer Vision, Reinforcement Learning,
+                        and interactive 3D / AI web applications.
                     </p>
                 </div>
             </div>
