@@ -85,23 +85,26 @@ export function ProjectCard({
         </Link>
         {links && links.length > 0 && (
           <div className="absolute top-3 right-3 flex flex-wrap gap-2 z-20">
-            {links.map((link, idx) => (
-              <Link
-                href={link.href}
-                key={idx}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <Badge
-                  className="flex items-center gap-1.5 text-[10px] bg-black text-white hover:bg-black/90 px-2 py-0.5 rounded-md transition-colors font-medium border border-white/10"
-                  variant="default"
+            {links.map((link, idx) => {
+              const isExternal = link.href.startsWith("http");
+              return (
+                <Link
+                  href={link.href}
+                  key={idx}
+                  target={isExternal ? "_blank" : undefined}
+                  rel={isExternal ? "noopener noreferrer" : undefined}
+                  onClick={(e) => e.stopPropagation()}
                 >
-                  {link.icon}
-                  {link.type}
-                </Badge>
-              </Link>
-            ))}
+                  <Badge
+                    className="flex items-center gap-1.5 text-[10px] bg-black text-white hover:bg-black/90 px-2 py-0.5 rounded-md transition-colors font-medium border border-white/10"
+                    variant="default"
+                  >
+                    {link.icon}
+                    {link.type}
+                  </Badge>
+                </Link>
+              );
+            })}
           </div>
         )}
       </div>

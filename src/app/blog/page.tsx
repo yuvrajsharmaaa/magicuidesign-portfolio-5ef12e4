@@ -7,15 +7,18 @@ import { ChevronRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Blog",
-  description: "Thoughts on software development, life, and more.",
+  description:
+    "Engineering case studies and deep dives on machine learning pipelines, document intelligence, and backend systems.",
   openGraph: {
     title: "Blog",
-    description: "Thoughts on software development, life, and more.",
+    description:
+      "Engineering case studies and deep dives on machine learning pipelines, document intelligence, and backend systems.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Blog",
-    description: "Thoughts on software development, life, and more.",
+    description:
+      "Engineering case studies and deep dives on machine learning pipelines, document intelligence, and backend systems.",
   },
 };
 
@@ -47,30 +50,35 @@ export default async function BlogPage({
   return (
     <section id="blog">
       <BlurFade delay={BLUR_FADE_DELAY}>
-        <h1 className="text-2xl font-semibold tracking-tight mb-2">Blog <span className="ml-1 bg-card border border-border rounded-md px-2 py-1 text-muted-foreground text-sm">{sortedPosts.length} posts</span></h1>
+        <h1 className="text-2xl font-semibold tracking-tight mb-2">
+          Blog{" "}
+          <span className="ml-1 bg-card border border-border rounded-md px-2 py-1 text-muted-foreground text-sm">
+            {sortedPosts.length} {sortedPosts.length === 1 ? "post" : "posts"}
+          </span>
+        </h1>
         <p className="text-sm text-muted-foreground mb-8">
-          My thoughts on software development, life, and more.
+          Engineering case studies on machine learning pipelines, document intelligence, and backend systems.
         </p>
       </BlurFade>
 
       {paginatedPosts.length > 0 ? (
         <>
           <BlurFade delay={BLUR_FADE_DELAY * 2}>
-            <div className="flex flex-col gap-5">
+            <div className="flex flex-col gap-6">
               {paginatedPosts.map((post, id) => {
                 const slug = post._meta.path.replace(/\.mdx$/, "");
                 const indexNumber = (pagination.page - 1) * PAGE_SIZE + id + 1;
                 return (
                   <BlurFade delay={BLUR_FADE_DELAY * 3 + id * 0.05} key={slug}>
                     <Link
-                      className="flex items-start gap-x-2 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      className="flex items-start gap-x-3 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 p-4 -mx-4 rounded-xl hover:bg-muted/40 transition-colors"
                       href={`/blog/${slug}`}
                     >
-                      <span className="text-xs font-mono tabular-nums font-medium mt-[5px]">
+                      <span className="text-xs font-mono tabular-nums font-medium mt-1 text-muted-foreground">
                         {String(indexNumber).padStart(2, "0")}.
                       </span>
-                      <div className="flex flex-col gap-y-2 flex-1">
-                        <p className="tracking-tight text-lg font-medium">
+                      <div className="flex flex-col gap-y-1.5 flex-1">
+                        <p className="tracking-tight text-lg font-medium leading-snug">
                           <span className="group-hover:text-foreground transition-colors">
                             {post.title}
                             <ChevronRight
@@ -79,7 +87,12 @@ export default async function BlogPage({
                             />
                           </span>
                         </p>
-                        <p className="text-xs text-muted-foreground">
+                        {post.summary && (
+                          <p className="text-sm text-muted-foreground leading-relaxed">
+                            {post.summary}
+                          </p>
+                        )}
+                        <p className="text-xs text-muted-foreground/80 pt-0.5">
                           {post.publishedAt}
                         </p>
                       </div>
